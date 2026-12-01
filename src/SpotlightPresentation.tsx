@@ -19,7 +19,9 @@
  * accent-card, cycle-card, sma-card, stat-box, next-tag). Lecture 4's deck family (2026-11-08) added `block` (the
  * bullet-block / compare-card / tradeoff-card: a titled box of bullets, active-item highlight), `flow` (the flow-row,
  * the node the narration is on lit), `supply` (the supply-bar visual) and `[[...]]` accent spans in `statement`
- * (the closing-statement's highlighted words). A new deck family with other containers extends the
+ * (the closing-statement's highlighted words). Lecture 5 (2026-11-28) added an optional `sub` line to `titem` (the
+ * fork-row node's description) and shrinks a `stat` value longer than 9 characters ("Proof of Work") to fit its box.
+ * A new deck family with other containers extends the
  * union + SceneNode here; the per-project comp only supplies THEME (fonts/colors ported from the deck) + data.
  */
 import React from 'react';
@@ -36,7 +38,7 @@ export type SpotScene = { id: string; t: number } & (
   | { kind: 'flow'; items: SpotBulletItem[]; active?: number }
   | { kind: 'supply'; label: string; rows: SpotSupplyRow[]; note: string; variant: 'fiat' | 'btc' }
   | { kind: 'bullets'; label?: string; items: SpotBulletItem[]; active?: number }
-  | { kind: 'titem'; date: string; title: string }
+  | { kind: 'titem'; date: string; title: string; sub?: string }
   | { kind: 'accent'; title: string }
   | { kind: 'cycle'; num: string; peak: string; date: string; crash: string }
   | { kind: 'cyclerow'; cycles: SpotCycle[] }
@@ -201,6 +203,7 @@ const SceneNode: React.FC<{ s: SpotScene; th: SpotTheme; now: number }> = ({ s, 
             background: th.accent, border: `4px solid ${th.bg}`, boxShadow: `0 0 24px ${th.accent}88` }} />
           <Eyebrow th={th} size={30} mb={24}>{s.date}</Eyebrow>
           <div style={{ fontFamily: th.fontHead, fontWeight: 700, fontSize: 66, lineHeight: 1.22, color: th.text }}>{s.title}</div>
+          {s.sub && <div style={{ fontFamily: th.fontBody, fontSize: 40, lineHeight: 1.5, color: th.muted, marginTop: 26 }}>{s.sub}</div>}
         </div>
       );
     case 'cycle':
@@ -223,7 +226,7 @@ const SceneNode: React.FC<{ s: SpotScene; th: SpotTheme; now: number }> = ({ s, 
     case 'stat':
       return (
         <Box th={th} width={1300} pad="72px 80px">
-          <div style={{ fontFamily: th.fontHead, fontWeight: 800, fontSize: 150, lineHeight: 1, color: th.accent, whiteSpace: 'nowrap', marginBottom: 34 }}>{s.num}</div>
+          <div style={{ fontFamily: th.fontHead, fontWeight: 800, fontSize: s.num.length > 9 ? 96 : 150, lineHeight: 1, color: th.accent, whiteSpace: 'nowrap', marginBottom: 34 }}>{s.num}</div>
           <Eyebrow th={th} color={th.muted} size={30}>{s.label}</Eyebrow>
         </Box>
       );

@@ -61,6 +61,7 @@ import { InferenceShort, DUR as INFS_DUR, FPS as INFS_FPS } from './InferenceSho
 import { InferenceVertical, DUR as INFV_DUR, FPS as INFV_FPS } from './InferenceVertical';
 import { HistoryOfCryptoSpotlight, HOC_DUR, HOC_FPS } from './HistoryOfCryptoSpotlight';
 import { CryptoVsTradSpotlight, CVT_DUR, CVT_FPS } from './CryptoVsTradSpotlight';
+import { BitcoinShortcomingsSpotlight, BSS_DUR, BSS_FPS } from './BitcoinShortcomingsSpotlight';
 
 // longform-edited tao-detailed (comp-builder 2026-10-17): 1920x1080 @30, DUR = F(764.68) incl. the K30 end-card hold.
 import { TaoDetailed, DUR as TAOD_DUR, FPS as TAOD_FPS } from './TaoDetailed';
@@ -298,6 +299,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HistoryOfCryptoSpotlight" component={HistoryOfCryptoSpotlight} durationInFrames={HOC_DUR} fps={HOC_FPS} width={1920} height={1080} />
       {/* longform-presentation Crypto vs. The Traditional Financial System SPOTLIGHT (2026-11-08): DUR = round((TAIL_FROM - HEAD_UNTIL) x 30) from CryptoVsTradSpotlightData.ts */}
       <Composition id="CryptoVsTradSpotlight" component={CryptoVsTradSpotlight} durationInFrames={CVT_DUR} fps={CVT_FPS} width={1920} height={1080} />
+      {/* longform-presentation Bitcoin's Shortcomings (Section 2 · Lecture 5) SPOTLIGHT (2026-11-28): DUR = round((TAIL_FROM - HEAD_UNTIL) x 30) from BitcoinShortcomingsSpotlightData.ts */}
+      <Composition id="BitcoinShortcomingsSpotlight" component={BitcoinShortcomingsSpotlight} durationInFrames={BSS_DUR} fps={BSS_FPS} width={1920} height={1080} />
       {/* longform-edited tao-detailed: 1920x1080 @30, paused spine 776.84 s (3 x 1.5 s cards + 13.9 s CLIP-1) + K30 end-card hold to sh(764.68) */}
       <Composition id="TaoDetailed" component={TaoDetailed} durationInFrames={TAOD_DUR} fps={TAOD_FPS} width={1920} height={1080} defaultProps={{ captions: true }} />
       {/* longform-edited tao-detailed SHORT (16:9-sourced mode): 1080x1920 @30, DUR = round((27.300 s spans + 3.000 s outro) x 30) = 909; public dir = _previews/short/work */}
