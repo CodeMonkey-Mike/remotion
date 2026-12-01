@@ -97,6 +97,8 @@ import { FutureOfSoftwareEngineersShort, DUR as FOSES_DUR, FPS as FOSES_FPS } fr
 import { ClipEvalsShort, DUR as CES_DUR, FPS as CES_FPS } from './ClipEvalsShort';
 // langgraph-updates SHORT (longform-presentation standard, comp-builder SHORT mode 2026-11-23): 1080x1920 @30, 3 span intermediates (834 f) + 3.000 s outro; public dir _previews/short/work.
 import { LanggraphUpdatesShort, DUR as LGUS_DUR, FPS as LGUS_FPS } from './LanggraphUpdatesShort';
+// additional-nodes SHORT (longform-presentation standard, comp-builder SHORT mode 2026-11-30): 1080x1920 @30, 3 span intermediates (797 f) + 3.433 s outro (103 f) = 900 f; public dir _previews/short/work.
+import { AdditionalNodesShort, DUR as ANS_DUR, FPS as ANS_FPS } from './AdditionalNodesShort';
 import { LivestreamAwsShort, DUR as LAWSS_DUR, FPS as LAWSS_FPS } from './LivestreamAwsShort';
 import { GrowthScaleUpVertical, DUR as GSUV_DUR, FPS as GSUV_FPS } from './GrowthScaleUpVertical';
 import { GrowthScaleUpShort, DUR as GSUS_DUR, FPS as GSUS_FPS } from './GrowthScaleUpShort';
@@ -415,6 +417,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ClipEvalsShort" component={ClipEvalsShort} durationInFrames={CES_DUR} fps={CES_FPS} width={1080} height={1920} />
       {/* langgraph-updates SHORT (longform-presentation standard, AI Engineering Simplified, 2026-11-23): 834 span frames + 90 outro = 924 f */}
       <Composition id="LanggraphUpdatesShort" component={LanggraphUpdatesShort} durationInFrames={LGUS_DUR} fps={LGUS_FPS} width={1080} height={1920} />
+      {/* additional-nodes SHORT (longform-presentation standard, AI Engineering Simplified, 2026-11-30): 797 span frames + 103 outro = 900 f;
+          public dir media/standard/additional-nodes/_previews/short/work */}
+      <Composition id="AdditionalNodesShort" component={AdditionalNodesShort} durationInFrames={ANS_DUR} fps={ANS_FPS} width={1080} height={1920} />
       {/* livestream-aws SHORT (longform-presentation standard, AI Engineering Simplified, 2026-11-25): 827 span frames + 90 outro = 917 f;
           public dir media/standard/livestream-aws/_previews/short/work */}
       <Composition id="LivestreamAwsShort" component={LivestreamAwsShort} durationInFrames={LAWSS_DUR} fps={LAWSS_FPS} width={1080} height={1920} />
