@@ -18,6 +18,8 @@ import { NeedLangGraphVertical, NLGV_FPS_EXPORT, NLGV_DURATION } from './NeedLan
 import { SaveTokens, SAVETOK_FPS_EXPORT, SAVETOK_DURATION } from './SaveTokens';
 import { SaveTokensVertical, SAVETOKV_FPS_EXPORT, SAVETOKV_DURATION } from './SaveTokensVertical';
 import { LivestreamShort } from './LivestreamShort';
+// livestream short: batch evaa-again clip #4 one-in-ten-rugs-who-cares (2026-11-30), 1080x1920 @30, 760 f; public dir shorts/evaa-again/render-assets
+import { EvaaAgainOneInTenRugs, EA4_DURATION, EA4_FPS } from './EvaaAgainOneInTenRugs';
 import { TransitionDemo, demoDurationFrames } from './TransitionDemo';
 import { TransitionTest } from './TransitionTest';
 // effects library demo (2026-10-25): one device of assets/effects/library.json by id; render with --public-dir ../assets/effects/_demo/pub
@@ -100,6 +102,28 @@ import { LanggraphUpdatesShort, DUR as LGUS_DUR, FPS as LGUS_FPS } from './Langg
 // additional-nodes SHORT (longform-presentation standard, comp-builder SHORT mode 2026-11-30): 1080x1920 @30, 3 span intermediates (797 f) + 3.433 s outro (103 f) = 900 f; public dir _previews/short/work.
 import { AdditionalNodesShort, DUR as ANS_DUR, FPS as ANS_FPS } from './AdditionalNodesShort';
 import { LivestreamAwsShort, DUR as LAWSS_DUR, FPS as LAWSS_FPS } from './LivestreamAwsShort';
+// batch evaa-again / clip #2 ai-compute-ski-slope-to-rocket-ship FULL (livestream short, 2026-11-30). Flat-namespace check: no existing EvaaAgainAiSkiSlope / EAG2_ / constants-evaa-again-ai-compute-ski-slope-to-rocket-ship.
+import { EvaaAgainAiSkiSlope, EAG2_FPS, EAG2_DURATION } from './EvaaAgainAiSkiSlope';
+// batch evaa-again / clip #1 evaa-still-pumping-into-the-billions FULL (livestream short, 2026-11-30). Flat-namespace check: no existing EvaaAgainStillPumping / EAG1_ / constants-evaa-again-evaa-still-pumping-into-the-billions.
+import { EvaaAgainStillPumping, EAG1_FPS, EAG1_DURATION } from './EvaaAgainStillPumping';
+// batch evaa-again / clip #3 evaa-8-dollars-lab-kept-going FULL (livestream short, 2026-11-30). Flat-namespace check: no existing EvaaAgainLabKeptGoing / EAG3_ / constants-evaa-again-evaa-8-dollars-lab-kept-going.
+import { EvaaAgainLabKeptGoing, EAG3_FPS, EAG3_DURATION } from './EvaaAgainLabKeptGoing';
+// batch evaa-again / clip #5 insider-plays-kols-exit-liquidity FULL (livestream short, 2026-11-30). Flat-namespace check: no existing EvaaAgainKolsExitLiquidity / EAG5_ / constants-evaa-again-insider-plays-kols-exit-liquidity.
+import { EvaaAgainKolsExitLiquidity, EAG5_FPS, EAG5_DURATION } from './EvaaAgainKolsExitLiquidity';
+// batch evaa-ath / clip #3 small-bets-compound-into-the-millions FULL (livestream short, 2026-11-30). Flat-namespace check: no existing EvaaAthSmallBets / EATH3_ / constants-evaa-ath-small-bets-compound-into-the-millions.
+import { EvaaAthSmallBets, EATH3_FPS, EATH3_DURATION } from './EvaaAthSmallBets';
+// batch evaa-ath / clip #2 evaa-run-two-weeks-old-keep-a-moon-bag FULL (livestream short, 2026-11-30). Flat-namespace check: no existing EvaaAthRunTwoWeeks / EAT2_ / constants-evaa-ath-evaa-run-two-weeks-old-keep-a-moon-bag.
+import { EvaaAthRunTwoWeeks, EAT2_FPS, EAT2_DURATION } from './EvaaAthRunTwoWeeks';
+// batch evaa-ath / clip #4 kaspa-no-binance-in-a-bear-market FULL (livestream short, 2026-11-30). Flat-namespace check: no existing EvaaAthKaspaNoBinance / EATH4_ / constants-evaa-ath-kaspa-no-binance-in-a-bear-market.
+import { EvaaAthKaspaNoBinance, EATH4_FPS, EATH4_DURATION } from './EvaaAthKaspaNoBinance';
+// batch evaa-ath / clip #1 evaa-45-cents-to-18-59 FULL (livestream short, 2026-12-01). Flat-namespace check: no existing EvaaAth45Cents / EAT1_ / constants-evaa-ath-evaa-45-cents-to-18-59.
+import { EvaaAth45Cents, EAT1_FPS, EAT1_DURATION } from './EvaaAth45Cents';
+// batch evaa-ath / clip #5 pengu-powerhouse-20-billion FULL (livestream short, 2026-12-01). Flat-namespace check: no existing EvaaAthPenguPowerhouse / EATH5_ / constants-evaa-ath-pengu-powerhouse-20-billion.
+import { EvaaAthPenguPowerhouse, EATH5_FPS, EATH5_DURATION } from './EvaaAthPenguPowerhouse';
+// batch evaa-ath / clip #6 evaa-45-cents-to-18-59-impact IMPACT (livestream short, 2026-12-01). Flat-namespace check: no existing EvaaAthOneDayDouble / EATH6_ / constants-evaa-ath-evaa-45-cents-to-18-59-impact.
+import { EvaaAthOneDayDouble, EATH6_FPS, EATH6_DURATION } from './EvaaAthOneDayDouble';
+// batch evaa-ath / clip #7 evaa-run-two-weeks-old-keep-a-moon-bag-impact IMPACT (livestream short, 2026-12-01). Flat-namespace check: no existing EvaaAthMoonBagKept / EAT7_ / constants-evaa-ath-evaa-run-two-weeks-old-keep-a-moon-bag-impact.
+import { EvaaAthMoonBagKept, EAT7_FPS, EAT7_DURATION } from './EvaaAthMoonBagKept';
 import { GrowthScaleUpVertical, DUR as GSUV_DUR, FPS as GSUV_FPS } from './GrowthScaleUpVertical';
 import { GrowthScaleUpShort, DUR as GSUS_DUR, FPS as GSUS_FPS } from './GrowthScaleUpShort';
 // longform-edited growth-vs-product SHORT (comp-builder SHORT mode 2026-10-23): 1080x1920 @30, 5 span intermediates + 3 s outro; public dir _previews/short/work.
@@ -423,6 +447,29 @@ export const RemotionRoot: React.FC = () => {
       {/* livestream-aws SHORT (longform-presentation standard, AI Engineering Simplified, 2026-11-25): 827 span frames + 90 outro = 917 f;
           public dir media/standard/livestream-aws/_previews/short/work */}
       <Composition id="LivestreamAwsShort" component={LivestreamAwsShort} durationInFrames={LAWSS_DUR} fps={LAWSS_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-again clip #4 one-in-ten-rugs-who-cares (2026-11-30): 760 f = 25.333 s */}
+      <Composition id="EvaaAgainOneInTenRugs" component={EvaaAgainOneInTenRugs} durationInFrames={EA4_DURATION} fps={EA4_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-again clip #2 ai-compute-ski-slope-to-rocket-ship FULL (2026-11-30): 1080x1920 @30, 845 f = 28.167 s; public dir shorts/evaa-again/render-assets */}
+      <Composition id="EvaaAgainAiSkiSlope" component={EvaaAgainAiSkiSlope} durationInFrames={EAG2_DURATION} fps={EAG2_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-again clip #1 evaa-still-pumping-into-the-billions FULL (2026-11-30): 1080x1920 @30, 883 f = 29.433 s; public dir shorts/evaa-again/render-assets */}
+      <Composition id="EvaaAgainStillPumping" component={EvaaAgainStillPumping} durationInFrames={EAG1_DURATION} fps={EAG1_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-again clip #3 evaa-8-dollars-lab-kept-going FULL (2026-11-30): 1080x1920 @30, 922 f = 30.733 s; public dir shorts/evaa-again/render-assets */}
+      <Composition id="EvaaAgainLabKeptGoing" component={EvaaAgainLabKeptGoing} durationInFrames={EAG3_DURATION} fps={EAG3_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-again clip #5 insider-plays-kols-exit-liquidity FULL (2026-11-30): 1080x1920 @30, 877 f = 29.233 s; public dir shorts/evaa-again/render-assets */}
+      <Composition id="EvaaAgainKolsExitLiquidity" component={EvaaAgainKolsExitLiquidity} durationInFrames={EAG5_DURATION} fps={EAG5_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-ath clip #3 small-bets-compound-into-the-millions FULL (2026-11-30): 1080x1920 @30, 933 f = 31.100 s; public dir shorts/evaa-ath/render-assets */}
+      <Composition id="EvaaAthSmallBets" component={EvaaAthSmallBets} durationInFrames={EATH3_DURATION} fps={EATH3_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-ath clip #2 evaa-run-two-weeks-old-keep-a-moon-bag FULL (2026-11-30): 1080x1920 @30, 1888 f = 62.933 s; public dir shorts/evaa-ath/render-assets */}
+      <Composition id="EvaaAthRunTwoWeeks" component={EvaaAthRunTwoWeeks} durationInFrames={EAT2_DURATION} fps={EAT2_FPS} width={1080} height={1920} />
+      <Composition id="EvaaAthKaspaNoBinance" component={EvaaAthKaspaNoBinance} durationInFrames={EATH4_DURATION} fps={EATH4_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-ath clip #1 evaa-45-cents-to-18-59 FULL (2026-12-01): 1080x1920 @30, 1420 f = 47.333 s; public dir shorts/evaa-ath/render-assets */}
+      <Composition id="EvaaAth45Cents" component={EvaaAth45Cents} durationInFrames={EAT1_DURATION} fps={EAT1_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-ath clip #5 pengu-powerhouse-20-billion FULL (2026-12-01): 1080x1920 @30, 867 f = 28.900 s; public dir shorts/evaa-ath/render-assets */}
+      <Composition id="EvaaAthPenguPowerhouse" component={EvaaAthPenguPowerhouse} durationInFrames={EATH5_DURATION} fps={EATH5_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-ath clip #6 evaa-45-cents-to-18-59-impact IMPACT (2026-12-01): 1080x1920 @30, 842 f = 28.067 s; public dir shorts/evaa-ath/render-assets */}
+      <Composition id="EvaaAthOneDayDouble" component={EvaaAthOneDayDouble} durationInFrames={EATH6_DURATION} fps={EATH6_FPS} width={1080} height={1920} />
+      {/* livestream short: batch evaa-ath clip #7 evaa-run-two-weeks-old-keep-a-moon-bag-impact IMPACT (2026-12-01): 1080x1920 @30, 603 f = 20.100 s; public dir shorts/evaa-ath/render-assets */}
+      <Composition id="EvaaAthMoonBagKept" component={EvaaAthMoonBagKept} durationInFrames={EAT7_DURATION} fps={EAT7_FPS} width={1080} height={1920} />
     </>
   );
 };

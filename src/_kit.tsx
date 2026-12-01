@@ -24,7 +24,10 @@ export type Caption = { t: number; h: string };
 // `hard` (optional, added 2026-11-24, batch nvidia clip 1): HARD-CUT both edges of this beat (no 0.12 s fade), for a
 // beat that must land exactly on a cut of the base video (e.g. covering an off-message screen the frame it appears).
 // Omitted = the historical fade, so every existing caller renders byte-identically.
-export type BrollEv = { src: string; tIn: number; tOut: number; mode: 'full' | 'content'; hard?: boolean };
+// `pos` (optional, added 2026-11-30, batch evaa-again clip 2): the image's CSS objectPosition inside its cover-fit box
+// (e.g. 'center 25%' keeps the summit of a square image whose subject sits high). Omitted = no objectPosition style
+// at all (the browser default, centre), so every existing caller renders byte-identically.
+export type BrollEv = { src: string; tIn: number; tOut: number; mode: 'full' | 'content'; hard?: boolean; pos?: string };
 export type Gfx     = { id: string; tIn: number; tOut: number };
 // vol/dur are optional per-event overrides (default 0.55 / 2s, the historical LivestreamShort values).
 // fade (optional, seconds): a linear fade-out over the LAST `fade` s of `dur`, so a cue truncated mid-ring by `dur`
@@ -98,11 +101,12 @@ export const BrollLayer: React.FC<{ broll: BrollEv[]; t: number; seam?: number; 
   if (!ev.hard && !nextAdj) op = Math.min(op, interpolate(t, [ev.tOut - F, ev.tOut], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
   const age = t - ev.tIn;
   const kb = interpolate(age, [0, ev.tOut - ev.tIn], [1.0, 1.07], { extrapolateRight: 'clamp' });
+  const posStyle: React.CSSProperties = ev.pos ? { objectPosition: ev.pos } : {};
 
   if (ev.mode === 'full') {
     return (
       <AbsoluteFill style={{ opacity: op }}>
-        <Img src={ev.src} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${kb})` }} />
+        <Img src={ev.src} style={{ width: '100%', height: '100%', objectFit: 'cover', ...posStyle, transform: `scale(${kb})` }} />
       </AbsoluteFill>
     );
   }
@@ -110,7 +114,7 @@ export const BrollLayer: React.FC<{ broll: BrollEv[]; t: number; seam?: number; 
   return (
     <AbsoluteFill style={{ opacity: op }}>
       <div style={{ position: 'absolute', top: 0, left: 0, width: 1080, height: seam, overflow: 'hidden' }}>
-        <Img src={ev.src} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${kb})` }} />
+        <Img src={ev.src} style={{ width: '100%', height: '100%', objectFit: 'cover', ...posStyle, transform: `scale(${kb})` }} />
         <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: 5, background: accent, boxShadow: `0 0 18px ${accent}` }} />
       </div>
     </AbsoluteFill>
