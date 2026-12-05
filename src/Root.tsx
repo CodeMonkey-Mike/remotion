@@ -124,6 +124,12 @@ import { EvaaAthPenguPowerhouse, EATH5_FPS, EATH5_DURATION } from './EvaaAthPeng
 import { EvaaAthOneDayDouble, EATH6_FPS, EATH6_DURATION } from './EvaaAthOneDayDouble';
 // batch evaa-ath / clip #7 evaa-run-two-weeks-old-keep-a-moon-bag-impact IMPACT (livestream short, 2026-12-01). Flat-namespace check: no existing EvaaAthMoonBagKept / EAT7_ / constants-evaa-ath-evaa-run-two-weeks-old-keep-a-moon-bag-impact.
 import { EvaaAthMoonBagKept, EAT7_FPS, EAT7_DURATION } from './EvaaAthMoonBagKept';
+// batch 70x / clip #2 lab-20x-call-did-353x FULL (livestream short, 2026-12-03). Flat-namespace check: no existing SeventyXLab353x / SX2_ / constants-70x-lab-20x-call-did-353x.
+import { SeventyXLab353x, SX2_FPS, SX2_DURATION } from './SeventyXLab353x';
+// batch 70x / clip #3 paychecks-go-away-ownership-wins FULL (livestream short, 2026-12-03). Flat-namespace check: no existing SeventyXPaychecks / SX3_ / constants-70x-paychecks-go-away-ownership-wins.
+import { SeventyXPaychecks, SX3_FPS, SX3_DURATION } from './SeventyXPaychecks';
+// batch 70x / clip #1 evaa-70x-major-lambo-territory FULL (livestream short, 2026-12-03). Flat-namespace check: no existing SeventyXEvaaLambo / SX1_ / constants-70x-evaa-70x-major-lambo-territory.
+import { SeventyXEvaaLambo, SX1_FPS, SX1_DURATION } from './SeventyXEvaaLambo';
 import { GrowthScaleUpVertical, DUR as GSUV_DUR, FPS as GSUV_FPS } from './GrowthScaleUpVertical';
 import { GrowthScaleUpShort, DUR as GSUS_DUR, FPS as GSUS_FPS } from './GrowthScaleUpShort';
 // longform-edited growth-vs-product SHORT (comp-builder SHORT mode 2026-10-23): 1080x1920 @30, 5 span intermediates + 3 s outro; public dir _previews/short/work.
@@ -470,6 +476,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EvaaAthOneDayDouble" component={EvaaAthOneDayDouble} durationInFrames={EATH6_DURATION} fps={EATH6_FPS} width={1080} height={1920} />
       {/* livestream short: batch evaa-ath clip #7 evaa-run-two-weeks-old-keep-a-moon-bag-impact IMPACT (2026-12-01): 1080x1920 @30, 603 f = 20.100 s; public dir shorts/evaa-ath/render-assets */}
       <Composition id="EvaaAthMoonBagKept" component={EvaaAthMoonBagKept} durationInFrames={EAT7_DURATION} fps={EAT7_FPS} width={1080} height={1920} />
+      {/* livestream short: batch 70x clip #2 lab-20x-call-did-353x FULL (2026-12-03): 1080x1920 @30, 860 f = 28.667 s; public dir shorts/70x/render-assets */}
+      <Composition id="SeventyXLab353x" component={SeventyXLab353x} durationInFrames={SX2_DURATION} fps={SX2_FPS} width={1080} height={1920} />
+      {/* livestream short: batch 70x clip #3 paychecks-go-away-ownership-wins FULL (2026-12-03): 1080x1920 @30, 660 f = 22.000 s; public dir shorts/70x/render-assets */}
+      <Composition id="SeventyXPaychecks" component={SeventyXPaychecks} durationInFrames={SX3_DURATION} fps={SX3_FPS} width={1080} height={1920} />
+      {/* livestream short: batch 70x clip #1 evaa-70x-major-lambo-territory FULL (2026-12-03): 1080x1920 @30, 938 f = 31.267 s; public dir shorts/70x/render-assets */}
+      <Composition id="SeventyXEvaaLambo" component={SeventyXEvaaLambo} durationInFrames={SX1_DURATION} fps={SX1_FPS} width={1080} height={1920} />
     </>
   );
 };
