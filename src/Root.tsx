@@ -13,10 +13,6 @@ import { C1VPreview } from './Kaspa40VerticalChartC1';
 import { ChartsVPreview } from './Kaspa40VerticalCharts';
 import { Zebec, ZEBEC_FPS, ZEBEC_DURATION } from './Zebec';
 import { ZebecVertical, ZV_FPS, ZV_DURATION } from './ZebecVertical';
-import { NeedLangGraph, NLG_FPS_EXPORT, NLG_DURATION } from './NeedLangGraph';
-import { NeedLangGraphVertical, NLGV_FPS_EXPORT, NLGV_DURATION } from './NeedLangGraphVertical';
-import { SaveTokens, SAVETOK_FPS_EXPORT, SAVETOK_DURATION } from './SaveTokens';
-import { SaveTokensVertical, SAVETOKV_FPS_EXPORT, SAVETOKV_DURATION } from './SaveTokensVertical';
 import { LivestreamShort } from './LivestreamShort';
 // livestream short: batch evaa-again clip #4 one-in-ten-rugs-who-cares (2026-11-30), 1080x1920 @30, 760 f; public dir shorts/evaa-again/render-assets
 import { EvaaAgainOneInTenRugs, EA4_DURATION, EA4_FPS } from './EvaaAgainOneInTenRugs';
@@ -239,11 +235,6 @@ export const RemotionRoot: React.FC = () => {
 
       <Composition id="Zebec" component={Zebec} durationInFrames={ZEBEC_DURATION} fps={ZEBEC_FPS} width={1920} height={1080} />
       <Composition id="ZebecVertical" component={ZebecVertical} durationInFrames={ZV_DURATION} fps={ZV_FPS} width={1080} height={1920} />
-
-      <Composition id="NeedLangGraph" component={NeedLangGraph} durationInFrames={NLG_DURATION} fps={NLG_FPS_EXPORT} width={1920} height={1080} />
-      <Composition id="NeedLangGraphVertical" component={NeedLangGraphVertical} durationInFrames={NLGV_DURATION} fps={NLGV_FPS_EXPORT} width={1080} height={1920} />
-      <Composition id="SaveTokens" component={SaveTokens} durationInFrames={SAVETOK_DURATION} fps={SAVETOK_FPS_EXPORT} width={1920} height={1080} />
-      <Composition id="SaveTokensVertical" component={SaveTokensVertical} durationInFrames={SAVETOKV_DURATION} fps={SAVETOKV_FPS_EXPORT} width={1080} height={1920} />
 
       {/* kaspa 30bps (longform-edited) — the video, plus two chart-preview comps whose
           frame N renders source-time N/30 so a chart still can be checked in isolation. */}
