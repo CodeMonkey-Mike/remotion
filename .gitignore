@@ -1,0 +1,11 @@
+# Installed packages (npm ci recreates them from package-lock.json)
+node_modules/
+
+# Renders of livestream shorts (cleanup keeps only active batches' folders)
+out/
+
+# Bundle output: a bundle belongs in %TEMP%, but an --out-dir relative to this folder lands here
+build-*/
+
+# Remotion's own cache
+.remotion/
