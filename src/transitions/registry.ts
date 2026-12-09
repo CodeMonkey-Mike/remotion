@@ -1,5 +1,5 @@
 import React from 'react';
-import library from '../../../assets/transitions/library.json';
+import library from '@video-assets/transitions/library.json';
 import { AlphaPlate } from './engines/AlphaPlate';
 import { GlitchBlocks } from './engines/GlitchBlocks';
 import { GlitchBadSignal } from './engines/GlitchBadSignal';

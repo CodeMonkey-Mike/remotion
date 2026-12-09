@@ -4,7 +4,7 @@
 // PLACEMENT RULE (overlays.md section 2, the kinetic-text approval): a cue written "ON <frame>" is cut with its attack_sec
 // (file start -> loudest sample) ON that frame, so the file starts attack_sec early. A cue the row gives as an explicit
 // "file start" offset (woosh9 at +0.133 s) is written as such in the device's sound helper.
-import sfxIndex from '../../../../assets/sfx/library.json';
+import sfxIndex from '@video-assets/sfx/library.json';
 import { HwSoundCue } from './types';
 
 type Row = { id: string; file: string; attack_sec?: number | null; duration_sec?: number | null };

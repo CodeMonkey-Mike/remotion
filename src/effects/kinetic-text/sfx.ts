@@ -3,7 +3,7 @@
 // longform-edited/skills/overlays/overlays.md section 2: the sound is cut with its attack_sec (file start -> loudest
 // sample) ON that frame, so the file starts attack_sec early. Cues the rows give as an explicit "file start" / "starts
 // X s before" (with a clip in-point) are written as such in each engine's sound helper.
-import sfxLibrary from '../../../../assets/sfx/kinetic-text/library.json';
+import sfxLibrary from '@video-assets/sfx/kinetic-text/library.json';
 import { KtSoundCue } from './types';
 
 type SfxRow = { id: string; file: string; attack_sec?: number; duration_sec?: number };
