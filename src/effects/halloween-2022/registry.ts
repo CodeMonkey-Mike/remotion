@@ -4,7 +4,7 @@
 // SOUNDS to its sound helper (the motion + sound pairing in code). `hw-keyed-presenter` has NO engine on purpose (house
 // rule: never key or matte Mike's face).
 import React from 'react';
-import library from '../../../../assets/effects/library.json';
+import library from '@video-assets/effects/library.json';
 import { HwBloodPromo, hwBloodPromoSounds } from './HwBloodPromo';
 import { HwBloodTitle, hwBloodTitleSounds } from './HwBloodTitle';
 import { HwCameraShake, hwCameraShakeSounds } from './HwCameraShake';

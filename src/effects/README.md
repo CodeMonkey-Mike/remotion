@@ -64,11 +64,12 @@ context as the footage they cover (no transform / opacity / filter wrapper betwe
 ## Demo
 
 `src/EffectsDemo.tsx` (composition `EffectsDemo`, props `id` + optional `variant`) renders one device over a face or b-roll
-stand-in with its sounds. ALWAYS pass the minimal public dir (the project config defaults to the whole assets tree):
+stand-in with its sounds. ALWAYS pass the minimal public dir (the shared assets tree itself is refused as a public dir, and without
+`--public-dir` the project's empty `public/` is used):
 
 ```
-cd video-creation/remotion
-npx remotion render src/index.ts EffectsDemo ../assets/effects/_demo/kt-side-panel-dark.mp4 --props='{"id":"kt-side-panel","variant":"dark"}' --public-dir ../assets/effects/_demo/pub --concurrency 4
+cd C:/Users/mnede/Documents/Claude/remotion
+npx remotion render src/index.ts EffectsDemo C:/Users/mnede/Documents/Claude/social-media/video-creation/assets/effects/_demo/kt-side-panel-dark.mp4 --props='{"id":"kt-side-panel","variant":"dark"}' --public-dir C:/Users/mnede/Documents/Claude/social-media/video-creation/assets/effects/_demo/pub --concurrency 4
 ```
 
 Variants: `kt-side-panel` dark | paper | paper-label · `kt-keyword-pop` jiggle | punch-red | punch-white · `kt-whip-cut`

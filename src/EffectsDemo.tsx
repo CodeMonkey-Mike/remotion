@@ -3,7 +3,7 @@
 // pattern: one composition, `id` (+ optional `variant`) props, calculateMetadata sizes it per device.
 // Render with the MINIMAL public dir (never the whole assets tree):
 //   npx remotion render src/index.ts EffectsDemo out.mp4 --props='{"id":"kt-side-panel","variant":"dark"}'
-//     --public-dir ../assets/effects/_demo/pub
+//     --public-dir C:/Users/mnede/Documents/Claude/social-media/video-creation/assets/effects/_demo/pub
 // The public dir mirrors the asset paths: themes/kinetic-text-2023/{textures,graphics}/..., sfx/kinetic-text/...
 // (the suede backdrop as suede-turquoise-1080.jpg, the 2023 framing pre-cropped); themes/halloween-2022/...,
 // sfx/halloween-2022/..., transitions/lib/shake/*.json (hw-camera-shake) and demo/halloween-2022/ (licence-clean photos).

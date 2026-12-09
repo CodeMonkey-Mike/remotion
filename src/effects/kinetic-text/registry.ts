@@ -3,7 +3,7 @@
 // its engine file ("engine": "kinetic-text/KtSidePanel.tsx"); ENGINES maps that component name to the code; the sound
 // ids a device names resolve to files through the SFX catalog (sfx.ts: ktSfxFile, ktSfxAttack).
 import React from 'react';
-import library from '../../../../assets/effects/library.json';
+import library from '@video-assets/effects/library.json';
 import { KtHeadlineOverBroll, ktHeadlineOverBrollSounds } from './KtHeadlineOverBroll';
 import { KtIconPop, ktIconPopSounds } from './KtIconPop';
 import { KtKeywordPop, ktKeywordPopSounds } from './KtKeywordPop';
