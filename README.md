@@ -26,7 +26,8 @@ repo's first commits (a `git subtree split`). The pipelines that drive it live i
   `npx remotion` with this folder as the working folder.
 - The engines import the shared JSON catalogs (effects, sound effects, transitions) from social-media's
   `video-creation/assets` through the alias `@video-assets/...`, mapped in `remotion.config.ts` (the bundler) and
-  `tsconfig.json` (the type check). `VIDEO_ASSETS_DIR` names another place.
+  `tsconfig.json` (the type check). `VIDEO_ASSETS_DIR` names another place for bundles and renders; `tsconfig.json`
+  cannot read it, so the type check always uses the default place.
 - `batches.json` in social-media still names this folder's renders `video-creation/remotion/out/<batch>`. That is
   deliberate: social-media's cleanup translates the old name (`sibling_repos.repo_path`).
 - A new video adds its composition here and its project folder in social-media: one video, two repos to commit.

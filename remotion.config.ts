@@ -57,25 +57,37 @@ const canonical = (p: string): string => {
   return process.platform === "win32" ? real.toLowerCase() : real;
 };
 
-const publicDirFlag = (): string | undefined => {
-  // the same flag Remotion reads (minimist: `--public-dir X` or `--public-dir=X`; the last one wins)
-  let found: string | undefined;
-  const argv = process.argv;
+const publicDirFlags = (): string[] => {
+  // Read the way Remotion's CLI reads it (minimist over process.argv.slice(2)): `--public-dir X` or `--public-dir=X`,
+  // and nothing after a bare `--`, where minimist stops reading flags. EVERY occurrence is checked: a repeated flag
+  // becomes an array Remotion cannot use, so refusing when any one of them is bad is the safe reading.
+  const found: string[] = [];
+  const argv = process.argv.slice(2);
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--public-dir") found = argv[i + 1];
-    else if (argv[i].startsWith("--public-dir=")) found = argv[i].slice("--public-dir=".length);
+    const a = argv[i];
+    if (a === "--") break;
+    if (a === "--public-dir") {
+      if (i + 1 < argv.length) found.push(argv[i + 1]);
+      i++;
+    } else if (a.startsWith("--public-dir=")) {
+      found.push(a.slice("--public-dir=".length));
+    }
   }
   return found;
 };
 
-const publicDir = canonical(publicDirFlag() ?? "public");
-for (const assets of new Set([canonical(VIDEO_ASSETS), canonical(DEFAULT_ASSETS)])) {
-  if (publicDir === assets || assets.startsWith(publicDir + path.sep)) {
-    console.error(
-      `\nREFUSED by remotion.config.ts: the public folder ${publicDir} is the shared assets folder or contains it ` +
-        `(${assets}, 18 GB). Remotion would copy all of it into the bundle and fill C:. Pass --public-dir with the ` +
-        "video's own small folder (its assets/ or render-assets/). Hard rule, Mike 2026-12-09.\n",
-    );
-    process.exit(1);
+const flags = publicDirFlags();
+const protectedAssets = new Set([canonical(VIDEO_ASSETS), canonical(DEFAULT_ASSETS)]);
+for (const candidate of flags.length ? flags : ["public"]) {
+  const publicDir = canonical(candidate);
+  for (const assets of protectedAssets) {
+    if (publicDir === assets || assets.startsWith(publicDir + path.sep)) {
+      console.error(
+        `\nREFUSED by remotion.config.ts: the public folder ${publicDir} is the shared assets folder or contains it ` +
+          `(${assets}, 18 GB). Remotion would copy all of it into the bundle and fill C:. Pass --public-dir with the ` +
+          "video's own small folder (its assets/ or render-assets/). Hard rule, Mike 2026-12-09.\n",
+      );
+      process.exit(1);
+    }
   }
 }
