@@ -8,8 +8,13 @@ export type Palette = { blue: string; gold: string; red: string; green: string; 
 
 export type Pen = {
   id: string;
-  /** 'rough' draws through rough.js (wobble, hand fills); 'flat' draws clean SVG. */
-  mode: 'rough' | 'flat';
+  /**
+   * 'rough' draws through rough.js (wobble, hand fills); 'flat' draws clean SVG; 'mograph' = no hand-drawn strokes at all:
+   * glossy rounded tiles with an outer glow, ring charts, coin discs, packets on glowing paths, bold caps labels. The BEAT
+   * draws those (as the canton beats draw their own glow); the visual source is the picker's mograph drawing in
+   * social-media's video-creation/whiteboard/styles/sample.html.
+   */
+  mode: 'rough' | 'flat' | 'mograph';
   bg: string;
   /** lower band of the paper, or null */
   floor: string | null;
@@ -123,6 +128,38 @@ export const NEON_CANTON: Pen = {
   light: '#030206',
 };
 
+// Mograph & Solana (styles.json `mograph-solana`, Mike 2026-12-13, the solana video): mograph black re-coloured to
+// solana.com's look, measured on the live site. Black page, headings in Solana purple lifted for text (#B47EFF): `gold` the
+// brand purple lifted to #A764FF (money / the key thing), `blue` the logo gradient's middle blue #5497D5 (networks,
+// machines), `red` a pink-violet #F087FF (the hot / highlighted thing), `green` the Solana green #14F195 (good, live),
+// `brown` a lavender #CA9FF5 (people), `grey` a dark purple #2E2350 (ghosted, planned). No strokes: inkWidth 0, roughness 0.
+export const MOGRAPH_SOLANA: Pen = {
+  id: 'mograph-solana',
+  mode: 'mograph',
+  bg: '#000000',
+  floor: null,
+  ink: '#ffffff',
+  inkWidth: 0,
+  roughness: 0,
+  bowing: 0,
+  fillStyle: 'solid',
+  fillWeight: 1,
+  hachureGap: 6,
+  palette: { blue: '#5497D5', gold: '#A764FF', red: '#F087FF', green: '#14F195', brown: '#CA9FF5', grey: '#2E2350' },
+  colorH: '#B47EFF',
+  colorL: '#ffffff',
+  caps: true,
+  glow: true,
+  fontH: 'Poppins',
+  fontL: 'Poppins',
+  // Poppins in CAPS is wide: an estimate until the first beat stills measure it (the binance lesson, 2026-10-31)
+  charWH: 0.7,
+  charWL: 0.68,
+  dark: '#8A84B0',
+  light: '#000000',
+};
+
 export const PENS: Record<string, Pen> = {
   'paper-pastel': PAPER_PASTEL, 'paper-quant': PAPER_QUANT, 'neon-ink': NEON_INK, 'neon-canton': NEON_CANTON,
+  'mograph-solana': MOGRAPH_SOLANA,
 };
