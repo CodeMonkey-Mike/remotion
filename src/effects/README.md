@@ -14,6 +14,9 @@ The engine of that theme is NOT in this folder: it is the travelling camera of a
 | file | what |
 |---|---|
 | `../board/camera.tsx` | `BoardCamera` (the world seen through the camera; children sit in world pixels), `CamKey` (`land`, `dur`, `view`, `rho`, `roll`, `drift`, `pan`), `cameraAt`, `zoomPath`, `checkKeys` (a plan whose moves overlap is refused at bundle time) |
+| `../board/ease.ts` | the small maths of a world's objects: `sat`, `prog`, `lerp`, `eOut`, `eIn`, `eIO`, `eBack`, `slam` (lands hard), `pop` (jumps on its word), `bez` |
+| `../board/review.tsx` | `boardReview(World, t0, vo, label, draftOffset, notes)`: the review composition Mike watches before a world is mounted (the world, his voice, the draft time in the corner); `reviewFrames` |
+| `../board/demo.tsx` + `demoEntry.tsx` | the SMALLEST world, as a pattern to copy: three objects, seven camera moves, 12 s, plain boxes. `npx remotion bundle src/board/demoEntry.tsx --public-dir <an empty folder>` runs it without `Root.tsx` |
 
 Rules of the look: `video-creation/longform-edited/skills/board-camera/board-camera.md` in social-media. Project comps
 import it from `./board/...` (whitelisted by `lint_comp_imports.py`).
