@@ -27,10 +27,11 @@ const AT = {
   all: 9.80,       // "that is the whole line"
 };
 const TASK_FLIGHT = 1.0;
-// Top-left corners in WORLD pixels. Bare wall between every two objects: they never touch.
+// Top-left corners in WORLD pixels. Bare wall between every two objects: they never touch. The whole line is 2220 px
+// wide, so the widest shot that has to be READ shows it at 0.71x (2700 px visible): never under 0.7x.
 const ORDER = { x: 200, y: 360, w: 420, h: 300 };
-const CHEF = { x: 1180, y: 380, w: 360, h: 260 };
-const KITCHEN = { x: 2700, y: 330, w: 620, h: 360 };
+const CHEF = { x: 1000, y: 380, w: 360, h: 260 };
+const KITCHEN = { x: 1800, y: 330, w: 620, h: 360 };
 
 // ───────────────────────── 2. the objects ─────────────────────────
 const INK = '#E9EDF2', DIM = '#8A93A0', LINE = '#3A414C', HOT = '#FFD84D', GOOD = '#2FA36B';
@@ -51,7 +52,8 @@ const Station: React.FC<{ t: number; at: number; box: typeof ORDER; name: string
   );
 };
 
-/** A small line that slides out from under a name on its own word (opacity and position only: text never scales in). */
+/** A small line that slides out from under a name on its own word, by opacity and position. (A tile may land with a
+ *  scale, its HTML label riding along, as the task does below; an SVG <text> never enters by scale: it jitters.) */
 const Tag: React.FC<{ t: number; at: number; text: string }> = ({ t, at, text }) => {
   if (t < at) return null;
   const p = eOut(prog(t, at, 0.25));
@@ -78,24 +80,26 @@ const Task: React.FC<{ t: number }> = ({ t }) => {
 
 // ───────────────────────── 3. the camera plan ─────────────────────────
 // A view is [centre x, centre y, visible width]; zoom = 1920 / visible width. A key says which view to rest on and the
-// second the move LANDS. Nearly every move is a zoom joined to a travel.
+// second the move LANDS: on the word, a tenth of a second late at most, so the move itself happens BEFORE the word
+// (the push toward the order crosses bare wall and arrives as the order drops in). The one exception is a FOLLOW: it
+// lands when the part it rides with lands. Nearly every move is a zoom joined to a travel.
 const V: Record<string, View> = {
   wall: [410, 510, 1500],        // the first frame: bare wall where the order will land
   order: [410, 510, 820],        // push in on the order
-  pair: [870, 510, 1760],        // pull back and aside: room for the chef
-  chef: [1360, 510, 700],        // push in on the chef as its tag slides out
-  kitchen: [3010, 510, 1100],    // fast travel across bare wall
-  landed: [2950, 520, 760],      // follow the task to where it lands
-  all: [1760, 510, 3500],        // the big pull back: the whole line
+  pair: [780, 510, 1700],        // pull back and aside: room for the chef
+  chef: [1180, 510, 700],        // push in on the chef as its tag slides out
+  kitchen: [2110, 510, 1100],    // fast travel across bare wall
+  landed: [2050, 520, 800],      // follow the task to where it lands
+  all: [1310, 510, 2700],        // the big pull back: the whole line, still readable (0.71x)
 };
 const KEYS: CamKey[] = [
   { land: 0.01, dur: 0.01, view: V.wall },
-  { land: AT.order + 0.45, dur: 0.50, view: V.order, drift: 0.012 },
+  { land: AT.order + 0.10, dur: 0.50, view: V.order, drift: 0.012 },
   { land: AT.chef + 0.10, dur: 0.60, view: V.pair, roll: 0.4, drift: 0.008 },
   { land: AT.tag, dur: 0.45, view: V.chef, drift: 0.012 },
   { land: AT.kitchen + 0.10, dur: 0.90, view: V.kitchen, rho: 1.0, roll: -0.5, drift: 0.008 },
-  { land: AT.task + TASK_FLIGHT, dur: 0.80, view: V.landed, drift: 0.012 },          // lands WITH the task, never before it
-  { land: AT.all + 0.30, dur: 1.10, view: V.all, roll: 0.3, drift: 0.006 },
+  { land: AT.task + TASK_FLIGHT, dur: 0.80, view: V.landed, drift: 0.012 },          // a follow: lands WITH the task, never before it
+  { land: AT.all + 0.10, dur: 1.10, view: V.all, roll: 0.3, drift: 0.006 },           // a wide shot drifts slower
 ];
 checkKeys(KEYS, 'BoardDemo');           // a move that starts before the one before it has landed is refused here
 
