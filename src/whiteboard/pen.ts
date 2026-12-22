@@ -159,7 +159,53 @@ export const MOGRAPH_SOLANA: Pen = {
   light: '#000000',
 };
 
+// Mograph & Night kitchen (styles.json `mograph-kitchen`, Mike 2026-12-19, the kitchen video): mograph black re-coloured to
+// the video's own Theme A, "Night kitchen" (a professional kitchen at night, under heat lamps). A near-black page (#050505),
+// headings in the chef's pale gold (#FFE08A): `gold` the amber of orders and tasks #FFB020 (the key thing), `brown` the
+// flame orange of the cooks #FF7A1A (people = the agents that build), `green` the mint of tasters, checks and PASS #2EE6A6
+// (good), `red` FAIL and a refusal #FF4D4D (the hot thing), `blue` the violet of the critic and GitHub #A78BFA (networks,
+// machines), `grey` a dark warm grey #2A2420 (ghosted). No strokes: inkWidth 0, roughness 0, as every mograph pen.
+export const MOGRAPH_KITCHEN: Pen = {
+  ...MOGRAPH_SOLANA,
+  id: 'mograph-kitchen',
+  bg: '#050505',
+  palette: { blue: '#A78BFA', gold: '#FFB020', red: '#FF4D4D', green: '#2EE6A6', brown: '#FF7A1A', grey: '#2A2420' },
+  colorH: '#FFE08A',
+  colorL: '#ffffff',
+  dark: '#B9B0A6',
+  light: '#050505',
+};
+
+// Mograph black (styles.json `mograph-black`, the picker's own style with no recolour; Mike 2026-12-21, chapter 3 of the
+// quantum video): black page, headings and the key thing in gold #ffd400, `blue` machines, `green` good, `red` the hot thing,
+// `brown` people, `grey` ghosted. The solana and kitchen pens above are recolours of this one.
+export const MOGRAPH_BLACK: Pen = {
+  ...MOGRAPH_SOLANA,
+  id: 'mograph-black',
+  bg: '#000000',
+  palette: { blue: '#4f8cff', gold: '#ffd400', red: '#ff3b3b', green: '#76b900', brown: '#c9a24a', grey: '#2a2a2e' },
+  colorH: '#ffd400',
+  colorL: '#ffffff',
+  dark: '#9a9aa2',
+  light: '#000000',
+};
+
+// Mograph & The pond (Mike 2026-12-21, chapter 8 of the quantum video, theme "the pond", deep teal #14b8a6): mograph black
+// re-coloured. `gold` the key thing in lifted teal #2dd4bf, `blue` water and machines, `red` the hot thing in coral, `green`
+// good, `brown` people in sand, `grey` a dark teal (ghosted).
+export const MOGRAPH_POND: Pen = {
+  ...MOGRAPH_SOLANA,
+  id: 'mograph-pond',
+  bg: '#000000',
+  palette: { blue: '#38a3d1', gold: '#2dd4bf', red: '#ff6b5e', green: '#9be564', brown: '#d9b77a', grey: '#12312f' },
+  colorH: '#7ff0e0',
+  colorL: '#ffffff',
+  dark: '#7fa8a3',
+  light: '#000000',
+};
+
 export const PENS: Record<string, Pen> = {
   'paper-pastel': PAPER_PASTEL, 'paper-quant': PAPER_QUANT, 'neon-ink': NEON_INK, 'neon-canton': NEON_CANTON,
-  'mograph-solana': MOGRAPH_SOLANA,
+  'mograph-solana': MOGRAPH_SOLANA, 'mograph-kitchen': MOGRAPH_KITCHEN,
+  'mograph-black': MOGRAPH_BLACK, 'mograph-pond': MOGRAPH_POND,
 };
