@@ -11,7 +11,7 @@ repo's first commits (a `git subtree split`). The pipelines that drive it live i
 
 | Path | What | In git |
 |---|---|---|
-| `src/` | The compositions, `Root.tsx`, `index.ts`, the shared kits (`whiteboard/`, `effects/`, `transitions/`, `captions/`) | yes |
+| `src/` | The compositions, `Root.tsx`, `index.ts`, the shared kits (`whiteboard/`, `effects/`, `transitions/`, `captions/`, `board/`) | yes |
 | `remotion.config.ts` | Render settings, the `@video-assets` alias, and the public-folder guard (below) | yes |
 | `public/` | The default public folder: empty on purpose | yes |
 | `out/` | Renders of livestream shorts, one folder per batch (social-media's cleanup keeps only active batches') | no |

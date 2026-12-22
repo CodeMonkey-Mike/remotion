@@ -6,6 +6,21 @@ Shared infra: project comps import from `./effects/...` (whitelisted by `lint_co
 project file, and every number of a row is a prop with the row's value as default (font and colours too: a house video
 passes its own display font and chapter accent).
 
+## ../board/ (theme `board-camera-2026`, "Board camera")
+
+The engine of that theme is NOT in this folder: it is the travelling camera of a board video, `src/board/camera.tsx`
+(written `"engine": "../board/camera.tsx"` on its seven camera rows, because the catalog check looks from here).
+
+| file | what |
+|---|---|
+| `../board/camera.tsx` | `BoardCamera` (the world seen through the camera; children sit in world pixels), `CamKey` (`land`, `dur`, `view`, `rho`, `roll`, `drift`, `pan`), `cameraAt`, `zoomPath`, `checkKeys` (a plan whose moves overlap is refused at bundle time) |
+| `../board/ease.ts` | the small maths of a world's objects: `sat`, `prog`, `lerp`, `eOut`, `eIn`, `eIO`, `eBack`, `slam` (lands hard), `pop` (jumps on its word), `bez` |
+| `../board/review.tsx` | `boardReview(World, t0, vo, label, draftOffset, notes)`: the review composition Mike watches before a world is mounted (the world, his voice, the draft time in the corner); `reviewFrames` |
+| `../board/demo.tsx` + `demoEntry.tsx` | the SMALLEST world, as a pattern to copy: three objects, seven camera moves, 12 s, plain boxes. `npx remotion bundle src/board/demoEntry.tsx --public-dir <an empty folder>` runs it without `Root.tsx` |
+
+Rules of the look: `video-creation/longform-edited/skills/board-camera/board-camera.md` in social-media. Project comps
+import it from `./board/...` (whitelisted by `lint_comp_imports.py`).
+
 ## kinetic-text/ (theme `kinetic-text-2023`)
 
 | file | what |
