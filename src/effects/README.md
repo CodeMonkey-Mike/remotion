@@ -21,6 +21,14 @@ The engine of that theme is NOT in this folder: it is the travelling camera of a
 Rules of the look: `video-creation/longform-edited/skills/board-camera/board-camera.md` in social-media. Project comps
 import it from `./board/...` (whitelisted by `lint_comp_imports.py`).
 
+## documentary/ (theme `documentary-2026`, "Documentary")
+
+| file | what |
+|---|---|
+| `DepthStage.tsx` | the engine: `Stage` (one shot, seen by a camera), `At` (anything standing at a depth), `Pic` (a picture at a depth), `Dust`, `Finish` (vignette and grain), `camAt` (the camera from a list of `CamStop`s, with a slow drift) |
+| `parts.tsx` | `Letters` (type that comes into focus letter by letter), `Smoke`, `throughHole` (the masks of a flight through the hole of a 0), `SevenSeg` (clock digits) |
+| `demo.tsx` + `demoEntry.tsx` | the 27 s test scene Mike approved (2026-12-27), five shots, as the pattern to copy. Its public folder is `_source/robinhood-511/pub` of the theme's folder in social-media: `npx remotion bundle src/effects/documentary/demoEntry.tsx --public-dir <that folder>` runs it without `Root.tsx` |
+
 ## kinetic-text/ (theme `kinetic-text-2023`)
 
 | file | what |
